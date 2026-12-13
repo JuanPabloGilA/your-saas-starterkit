@@ -4,7 +4,7 @@ import { account, session, user, verification } from '@your-saas-starterkit/data
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { generateEmailHTML } from '../utils/email-component';
-import { resend } from './email';
+import { sendEmail } from './email';
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -29,8 +29,8 @@ export const auth = betterAuth({
         userName: user.name,
       });
 
-      await resend.emails.send({
-        from: 'noreply@yoursaasstarterkit.com',
+      await sendEmail({
+        from: env.EMAIL_FROM,
         to: user.email,
         subject: 'Reset your password',
         html: html,
@@ -57,8 +57,8 @@ export const auth = betterAuth({
         userName: user.name,
       });
 
-      await resend.emails.send({
-        from: 'noreply@yoursaasstarterkit.com',
+      await sendEmail({
+        from: env.EMAIL_FROM,
         to: user.email,
         subject: 'Verify your email',
         html: html,
